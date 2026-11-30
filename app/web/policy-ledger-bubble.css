@@ -1,0 +1,219 @@
+/* Policy Ledger (Typora) — scoped to assistant bubbles. */
+
+.msg.bot .bubble {
+  --pl-text: #22252a;
+  --pl-primary: #215a78;
+  --pl-primary-soft: #e7f0f4;
+  --pl-accent: #276749;
+  --pl-accent-soft: #e7f3ed;
+  --pl-warn: #9a5a00;
+  --pl-warn-soft: #fff4d8;
+  --pl-surface: #ffffff;
+  --pl-border: #d6d8d2;
+  --pl-border-strong: #b6bbb3;
+  --pl-link: #1b638a;
+  --pl-code-bg: #eef1f3;
+  --pl-code-text: #26323f;
+  --pl-body: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+  --pl-mono: "Cascadia Code", "JetBrains Mono", Consolas, "SFMono-Regular", monospace;
+  color: var(--pl-text);
+  background: #fbfbf8;
+  font-family: var(--pl-body);
+  line-height: 1.76;
+  letter-spacing: 0;
+  padding: 16px 18px 18px;
+}
+
+.msg.bot .bubble > :first-child:not(details) {
+  margin-top: 0;
+}
+
+.msg.bot .bubble p,
+.msg.bot .bubble li {
+  font-size: 15px;
+}
+
+.msg.bot .bubble p {
+  margin: 0.72em 0 0.9em;
+}
+
+.msg.bot .bubble p:last-child {
+  margin-bottom: 0;
+}
+
+.msg.bot .bubble strong {
+  color: #15191f;
+  font-weight: 700;
+}
+
+.msg.bot .bubble em {
+  color: #313b46;
+}
+
+.msg.bot .bubble a {
+  color: var(--pl-link);
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+.msg.bot .bubble h1,
+.msg.bot .bubble h2,
+.msg.bot .bubble h3,
+.msg.bot .bubble h4,
+.msg.bot .bubble h5,
+.msg.bot .bubble h6 {
+  color: #17212b;
+  font-family: var(--pl-body);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.28;
+}
+
+.msg.bot .bubble h1 {
+  margin: 0 0 0.85em;
+  padding: 0 0 0.55em;
+  border-bottom: 2px solid var(--pl-border-strong);
+  font-size: 1.35em;
+}
+
+.msg.bot .bubble h2 {
+  margin: 1.35em 0 0.65em;
+  padding: 0.1em 0 0.1em 0.7em;
+  border-left: 5px solid var(--pl-primary);
+  font-size: 1.18em;
+}
+
+.msg.bot .bubble h3 {
+  margin: 1.15em 0 0.5em;
+  padding-bottom: 0.22em;
+  border-bottom: 1px solid var(--pl-border);
+  font-size: 1.06em;
+}
+
+.msg.bot .bubble h4 {
+  margin: 1em 0 0.4em;
+  color: #334353;
+  font-size: 1em;
+}
+
+.msg.bot .bubble h5,
+.msg.bot .bubble h6 {
+  margin: 0.9em 0 0.35em;
+  color: #4d5964;
+  font-size: 0.95em;
+}
+
+.msg.bot .bubble hr {
+  height: 1px;
+  margin: 1.15em 0;
+  border: 0;
+  background: var(--pl-border);
+}
+
+.msg.bot .bubble blockquote {
+  margin: 0.85em 0;
+  padding: 0.7em 0.9em;
+  color: #2c3945;
+  background: var(--pl-primary-soft);
+  border-left: 5px solid var(--pl-primary);
+  border-radius: 4px;
+}
+
+.msg.bot .bubble blockquote:has(strong:first-child) {
+  border-left-color: var(--pl-accent);
+  background: var(--pl-accent-soft);
+}
+
+.msg.bot .bubble del {
+  color: #7d4750;
+}
+
+.msg.bot .bubble ul,
+.msg.bot .bubble ol {
+  margin: 0.55em 0 0.85em;
+  padding-left: 1.45em;
+}
+
+.msg.bot .bubble li + li {
+  margin-top: 0.22em;
+}
+
+.msg.bot .bubble li::marker {
+  color: var(--pl-primary);
+}
+
+.msg.bot .bubble table {
+  width: 100%;
+  margin: 0.7em 0 0.9em;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  font-size: 0.9em;
+  line-height: 1.4;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border-strong);
+  border-radius: 6px;
+}
+
+.msg.bot .bubble thead th {
+  color: #172331;
+  background: #dfe7e8;
+  font-weight: 700;
+}
+
+.msg.bot .bubble th,
+.msg.bot .bubble td {
+  padding: 0.22em 0.4em;
+  vertical-align: top;
+  border-right: 1px solid var(--pl-border);
+  border-bottom: 1px solid var(--pl-border);
+}
+
+.msg.bot .bubble th:last-child,
+.msg.bot .bubble td:last-child {
+  border-right: 0;
+}
+
+.msg.bot .bubble tr:last-child td {
+  border-bottom: 0;
+}
+
+.msg.bot .bubble tbody tr:nth-child(even) {
+  background: #f7f8f5;
+}
+
+.msg.bot .bubble table td:first-child {
+  font-weight: 650;
+  color: #173e53;
+}
+
+.msg.bot .bubble :not(pre) > code {
+  padding: 0.12em 0.34em;
+  color: var(--pl-code-text);
+  font-family: var(--pl-mono);
+  font-size: 0.9em;
+  background: var(--pl-code-bg);
+  border: 1px solid #d7dde1;
+  border-radius: 4px;
+}
+
+.msg.bot .bubble pre {
+  margin: 0.8em 0 1em;
+  padding: 0.75em 0.85em;
+  overflow: auto;
+  color: #24313f;
+  font-family: var(--pl-mono);
+  font-size: 0.88em;
+  line-height: 1.58;
+  background: #eef1f3;
+  border: 1px solid #cfd6dc;
+  border-radius: 6px;
+}
+
+.msg.bot .bubble pre code {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>税务知识问答助手</title>
+  <link rel="icon" href="./icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .gate {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      background: #142029;
+    }
+    .gate-card {
+      width: min(460px, calc(100% - 32px));
+      background: #fffdf8;
+      border: 1px solid #d7cbb6;
+      padding: 28px 24px 22px;
+    }
+    .gate-card img { width: 48px; height: 48px; border-radius: 10px; }
+    .gate-card h1 { margin: 12px 0 6px; font-size: 22px; }
+    .gate-card p { margin: 0 0 12px; color: #5c675e; line-height: 1.6; }
+    .gate-code {
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      background: #f3eee3;
+      border: 1px dashed #d7cbb6;
+      font-family: Consolas, "Courier New", monospace;
+      letter-spacing: 0.08em;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="gate">
+    <section class="gate-card">
+      <img src="./icon.png" alt="">
+      <h1>本机未授权</h1>
+      <p>本程序使用本机授权文件，不再使用密码。授权文件绑定当前电脑网卡，复制到其他电脑无法使用。</p>
+      <p>请把授权文件 <strong>tdk.auth</strong> 放到本机授权目录后重新打开。</p>
+      <p class="gate-code" id="machineCode">正在读取本机编号…</p>
+    </section>
+  </div>
+  <script>
+    fetch("/api/license").then((resp) => resp.json()).then((data) => {
+      if (data && data.ok) {
+        location.replace("/");
+        return;
+      }
+      document.getElementById("machineCode").textContent = "本机编号：" + (data.machine || "未知");
+    }).catch(() => {
+      document.getElementById("machineCode").textContent = "无法读取本机编号";
+    });
+  </script>
+</body>
+</html>
